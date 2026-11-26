@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="MNF - Men's Fashion Hub. Own your style.">
+  <title>MNF – MEN'S FASHION HUB | OWN YOUR STYLE</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Montserrat:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#" aria-label="MNF home">
+      <span class="brand-mark">MNF</span>
+      <span class="brand-name">MEN'S FASHION HUB<small>OWN YOUR STYLE.</small></span>
+    </a>
+    <nav class="main-nav">
+      <a href="#home">HOME</a><a href="#shop">SHOP</a><a href="#about">ABOUT</a><a href="#contact">CONTACT</a>
+    </nav>
+    <div class="header-actions">
+      <button class="icon-button" id="cartButton" aria-label="Open shopping bag">BAG <span id="cartCount">0</span></button>
+      <button class="admin-open-button" id="adminOpenButton">ADMIN</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-content">
+        <p class="eyebrow">365 DAYS • BLACK FRIDAY DEALS</p>
+        <h1>OWN YOUR<br><span>STYLE.</span></h1>
+        <p class="hero-copy">Premium shirts, pants and custom DTF printed T-shirts.</p>
+        <a class="primary-button" href="#shop">EXPLORE COLLECTION</a>
+      </div>
+      <div class="hero-note">MEN'S STYLE<br>EVERY DAY</div>
+    </section>
+
+    <section class="shop-section section-wrap" id="shop">
+      <div class="section-heading">
+        <div><p class="eyebrow">THE MNF COLLECTION</p><h2>FIND YOUR FIT.</h2></div>
+        <p class="section-description">Everyday essentials. Elevated style.</p>
+      </div>
+      <div class="filter-bar" id="filterBar">
+        <button class="filter-button active" data-category="ALL">ALL</button>
+        <button class="filter-button" data-category="SHIRTS">SHIRTS</button>
+        <button class="filter-button" data-category="PANTS">PANTS</button>
+        <button class="filter-button" data-category="T-SHIRTS">T-SHIRTS</button>
+      </div>
+      <div class="product-grid" id="productGrid"></div>
+      <p class="empty-products" id="emptyProducts" hidden>No products available in this category yet.</p>
+    </section>
+
+    <section class="about-section" id="about">
+      <div class="about-inner section-wrap">
+        <p class="eyebrow">THE MNF STANDARD</p>
+        <h2>STYLE IS A<br><span>STATEMENT.</span></h2>
+        <p>Discover versatile pieces made for your everyday rotation. Keep it simple. Make it yours.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="contact">
+    <div><span class="footer-logo">MNF</span><p>MEN'S FASHION HUB</p><small>OWN YOUR STYLE.</small></div>
+    <div class="footer-contact"><p>ORDERS & ENQUIRIES</p><a href="https://wa.me/917358902847" target="_blank" rel="noopener">WhatsApp: +91 73589 02847</a><a href="https://instagram.com/MENSFASHIONHUB_2026" target="_blank" rel="noopener">Instagram: @MENSFASHIONHUB_2026</a><span>Kottaipattinam, Manamelkudi, Tamil Nadu</span></div>
+    <p class="copyright">© <span id="year"></span> MNF – MEN'S FASHION HUB</p>
+  </footer>
+
+  <!-- Cart drawer -->
+  <div class="overlay" id="cartOverlay"></div>
+  <aside class="side-drawer" id="cartDrawer" aria-label="Shopping bag">
+    <div class="drawer-heading"><h2>YOUR BAG</h2><button class="close-button" id="closeCartButton" aria-label="Close">×</button></div>
+    <div id="cartItems" class="cart-items"></div>
+    <div class="cart-footer">
+      <div class="cart-total"><span>TOTAL</span><strong id="cartTotal">₹0</strong></div>
+      <label for="customerName">Your name</label><input id="customerName" type="text" placeholder="Enter your name">
+      <label for="customerAddress">Delivery address</label><textarea id="customerAddress" rows="3" placeholder="Enter your full address"></textarea>
+      <button class="primary-button full-button" id="checkoutButton">ORDER ON WHATSAPP</button>
+    </div>
+  </aside>
+
+  <!-- Admin login -->
+  <div class="modal-overlay" id="adminLoginModal">
+    <div class="modal-card small-modal">
+      <button class="modal-close" data-close="adminLoginModal">×</button>
+      <p class="eyebrow">MNF MANAGEMENT</p><h2>ADMIN LOGIN</h2>
+      <label for="adminPin">Enter admin PIN</label>
+      <input id="adminPin" type="password" inputmode="numeric" placeholder="Admin PIN">
+      <p class="form-message" id="loginMessage"></p>
+      <button class="primary-button full-button" id="adminLoginButton">LOGIN</button>
+    </div>
+  </div>
+
+  <!-- Admin panel -->
+  <div class="modal-overlay" id="adminPanelModal">
+    <div class="modal-card admin-modal">
+      <div class="admin-heading"><div><p class="eyebrow">MNF STORE CONTROL</p><h2>ADMIN PANEL</h2></div><button class="modal-close" data-close="adminPanelModal">×</button></div>
+      <div class="admin-tabs"><button class="admin-tab active" data-tab="manage">MANAGE PRODUCTS</button><button class="admin-tab" data-tab="add">ADD PRODUCT</button></div>
+      <section id="manageTab" class="admin-tab-content">
+        <p class="admin-help">Edit or remove products from your storefront.</p>
+        <div id="adminProductList" class="admin-product-list"></div>
+        <div class="backup-actions"><button class="secondary-button" id="exportProductsButton">EXPORT BACKUP</button><label class="secondary-button file-label">IMPORT BACKUP<input type="file" id="importProductsInput" accept="application/json"></label></div>
+      </section>
+      <section id="addTab" class="admin-tab-content" hidden>
+        <h3 id="productFormTitle">ADD NEW PRODUCT</h3>
+        <form id="productForm" class="product-form">
+          <input type="hidden" id="productId">
+          <label for="productName">Product name *</label><input id="productName" required maxlength="70" placeholder="e.g. Premium Oversized T-Shirt">
+          <div class="form-row">
+            <div><label for="productCategory">Category *</label><select id="productCategory" required><option value="T-SHIRTS">T-Shirts</option><option value="SHIRTS">Shirts</option><option value="PANTS">Pants</option></select></div>
+            <div><label for="productFit">Fit / Style</label><input id="productFit" placeholder="e.g. Oversized"></div>
+          </div>
+          <div class="form-row">
+            <div><label for="productPrice">Price (₹) *</label><input id="productPrice" type="number" min="1" step="1" required placeholder="799"></div>
+            <div><label for="productSizes">Available sizes</label><input id="productSizes" placeholder="S, M, L, XL"></div>
+          </div>
+          <label for="productImage">Product image URL *</label><input id="productImage" type="url" required placeholder="https://example.com/product.jpg">
+          <p class="admin-help">Use a direct image URL. The image should be publicly accessible.</p>
+          <div class="image-preview-wrap"><img id="productImagePreview" alt="Product preview" hidden></div>
+          <div class="form-actions"><button type="submit" class="primary-button" id="saveProductButton">SAVE PRODUCT</button><button type="button" class="secondary-button" id="resetProductFormButton">CLEAR</button></div>
+          <p class="form-message" id="productFormMessage"></p>
+        </form>
+      </section>
+      <div class="admin-bottom"><span id="adminProductCount">0 products</span><button class="text-button" id="adminLogoutButton">LOG OUT</button></div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
